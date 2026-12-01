@@ -1,0 +1,30 @@
+name: Release to NuGet
+
+# Runs when a version tag such as v0.1.0 is pushed. Publishing uses NuGet Trusted Publishing:
+# no API key is stored in the repository. It needs a trusted publishing policy on nuget.org for
+# this repository and this workflow file, and the repository variable NUGET_USER (the nuget.org
+# profile name).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test -c Release
+      - run: dotnet pack src/DocKiln/DocKiln.csproj -c Release
+      - name: NuGet login (OIDC)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
