@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <RootNamespace>DocKiln</RootNamespace>
+    <AssemblyName>DocKiln</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+
+    <!-- Package metadata -->
+    <PackageId>DocKiln</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>MORB</Authors>
+    <Company>MORB</Company>
+    <Copyright>Copyright (c) 2026 MORB</Copyright>
+    <Description>Fill Word (.docx) templates with data. Write {{Customer.Name}}, {{#each Items}} and {{#if Paid}} directly in Word, render from POCOs, dictionaries or JSON. Tags split across runs, table row repetition, nested loops, headers, footers and footnotes are handled. No Office installation required.</Description>
+    <PackageTags>docx;word;template;templating;openxml;mail-merge;report;invoice;document-generation</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/mehemmed04/DocKiln</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mehemmed04/DocKiln</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\artifacts</PackageOutputPath>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

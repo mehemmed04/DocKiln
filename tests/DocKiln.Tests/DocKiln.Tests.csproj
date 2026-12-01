@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>DocKiln.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Default: test the net8.0 build of the library (and the invoice sample). -->
+  <ItemGroup Condition="'$(DocKilnTarget)' == ''">
+    <ProjectReference Include="..\..\src\DocKiln\DocKiln.csproj" />
+    <ProjectReference Include="..\..\samples\Invoice\Invoice.csproj" />
+  </ItemGroup>
+
+  <!-- dotnet test -p:DocKilnTarget=netstandard2.0 runs the same tests against the netstandard2.0 build. -->
+  <ItemGroup Condition="'$(DocKilnTarget)' != ''">
+    <ProjectReference Include="..\..\src\DocKiln\DocKiln.csproj" SetTargetFramework="TargetFramework=$(DocKilnTarget)" />
+    <Compile Remove="InvoiceSampleTests.cs" />
+  </ItemGroup>
+
+</Project>
